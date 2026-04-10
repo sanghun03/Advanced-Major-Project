@@ -1,0 +1,50 @@
+# macOS
+.DS_Store
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+**/dist/
+**/build/
+**/coverage/
+
+# TypeScript incremental caches
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# Tool caches
+.vite/
+.cache/
+.parcel-cache/
+.turbo/
+.next/
+.nuxt/
+.svelte-kit/
+**/.vite/
+**/.cache/
+**/.parcel-cache/
+**/.turbo/
+**/.next/
+**/.nuxt/
+**/.svelte-kit/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / IDE
+.idea/
+.vscode/

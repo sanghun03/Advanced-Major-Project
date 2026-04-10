@@ -1,0 +1,223 @@
+/* 전체 앱 스타일 파일: 페이지 배경, 입력창, 저장 버튼, 지출 카드의 모양을 담당합니다. */
+
+:root {
+  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+  color: #1f2937;
+  background:
+    radial-gradient(circle at top, rgba(255, 214, 153, 0.8), transparent 30%),
+    linear-gradient(180deg, #fff9f1 0%, #fff2df 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 메인 페이지 바깥 여백과 전체 폭을 잡는 레이아웃 */
+.page-shell {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+/* 상단 소개 영역의 배경, 제목, 설명 문구 스타일 */
+.hero-panel {
+  padding: 32px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 60px rgba(148, 88, 24, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.hero-panel__eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b45309;
+}
+
+.hero-panel__title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.hero-panel__description {
+  margin: 16px 0 0;
+  max-width: 720px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+/* 입력 영역과 목록 영역을 좌우 2단으로 배치하는 레이아웃 */
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+/* 입력 카드와 목록 카드의 공통 박스 스타일 */
+.panel {
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 40px rgba(148, 88, 24, 0.1);
+}
+
+.panel__header {
+  margin-bottom: 20px;
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.panel__description {
+  margin: 8px 0 0;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+/* 지출 입력 폼의 입력칸 간격과 세로 배치 */
+.expense-form {
+  display: grid;
+  gap: 16px;
+}
+
+/* 장소/내용 입력칸, 금액 입력칸 각각의 라벨과 input 묶음 스타일 */
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field__label {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.field__input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #f3d3a8;
+  border-radius: 14px;
+  background: #fffdf9;
+  font-size: 1rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: #d97706;
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.14);
+}
+
+/* 저장 버튼의 배경색, 글자색, hover 효과 */
+.primary-button {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  box-shadow: 0 12px 24px rgba(234, 88, 12, 0.22);
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+/* 로딩 문구, 에러 문구, 빈 목록 문구 스타일 */
+.status-text {
+  margin: 0;
+  color: #6b7280;
+}
+
+.status-text--error {
+  color: #b91c1c;
+}
+
+/* 지출 타임라인 리스트 전체 여백과 카드 간격 */
+.expense-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+/* 지출 한 건 카드의 배경색, 테두리, 내부 여백 */
+.expense-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+}
+
+.expense-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.expense-card__title {
+  font-size: 1rem;
+}
+
+/* 지출 금액 숫자의 강조 색상 */
+.expense-card__amount {
+  font-weight: 800;
+  color: #c2410c;
+}
+
+/* 지출이 저장된 시간 표시 색상과 간격 */
+.expense-card__date {
+  display: inline-block;
+  margin-top: 8px;
+  color: #78716c;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .page-shell {
+    width: min(100% - 20px, 720px);
+    padding: 24px 0 40px;
+  }
+
+  .hero-panel,
+  .panel {
+    padding: 20px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
