@@ -16,13 +16,18 @@ public class Expense {
     private Long id;
 
     @Column(nullable = false)
-    private String place;
+    private String description;
 
     @Column(nullable = false)
     private Integer amount;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
+
+    public Expense(String description, Integer amount) {
+        this.description = description;
+        this.amount = amount;
+    }
 
     @PrePersist
     public void prePersist() {

@@ -1,43 +1,28 @@
 package expense.controller;
 
 import expense.entity.Expense;
-import expense.repository.ExpenseRepository;
+import expense.service.ExpenseService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
-@RequestMapping("/expenses")
+@RequestMapping("/api/expenses")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "*")
 public class ExpenseController {
 
-    private final ExpenseRepository expenseRepository;
+    private final ExpenseService expenseService;
 
     @GetMapping
     public List<Expense> getAll() {
-        return expenseRepository.findAll();
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<Expense> getById(@PathVariable Long id) {
-        return expenseRepository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        return expenseService.getAll();
     }
 
     @PostMapping
-    public Expense create(@RequestBody Expense expense) {
-        return expenseRepository.save(expense);
+    public Expense create(@RequestBody ExpenseRequest request) {
+        return expenseService.save(request.description(), request.amount());
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        if (!expenseRepository.existsById(id)) {
-            return ResponseEntity.notFound().build();
-        }
-        expenseRepository.deleteById(id);
-        return ResponseEntity.noContent().build();
-    }
+    public record ExpenseRequest(String description, Integer amount) {}
 }
